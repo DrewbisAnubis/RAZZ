@@ -1,0 +1,60 @@
+body {
+  font-family: monospace;
+  display: flex;
+  flex-direction: column;
+  margin: 20px;
+  gap: 10px;
+}
+.caret {
+  display: inline-block;
+  width: 0; 
+  margin-left: -2px;                /* <-- key: takes NO space */
+  height: 1em;
+  border-left: 2px solid #eee;  /* draw caret without width */
+  vertical-align: text-bottom;
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  50% { opacity: 0; }
+}
+
+/* Optional: make it obvious the editor is focused */
+#editor:focus {
+  border-color: #66f;
+}
+
+#editor {
+  width: 100%;
+  height: 300px;
+  padding: 10px;
+  border: 1px solid #333;
+  background: #111;
+  color: #eee;
+  overflow: auto;
+  white-space: pre;
+  outline: none;
+  line-height: 20px;     /* pick a fixed px value */
+  font-size: 16px;
+  position: relative;
+}
+.sel {
+  background: #444;
+}
+button {
+  width: 100px;
+}
+
+#console {
+  width: 100%;
+  height: 200px;
+  background: #111;
+  color: #0f0;
+  padding: 10px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  margin: 0;
+}
+#editor:focus {
+  border-color: #66f;
+}
